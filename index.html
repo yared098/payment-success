@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <style>
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: -apple-system, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* The Animated Checkmark Wrapper */
+        .success-animation { margin: 0 auto 1.5rem; }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 2;
+            stroke: #4bb543;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #4bb543;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #4bb543;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 40px #4bb543; } }
+
+        /* Text and Loader */
+        h2 { color: #1e293b; margin-bottom: 0.5rem; }
+        p { color: #64748b; font-size: 0.95rem; }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .manual-btn {
+            display: none; /* Hidden by default */
+            margin-top: 2rem;
+            text-decoration: none;
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="success-animation">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+    </div>
+    
+    <h2>Payment Success!</h2>
+    <p id="status-text">Returning to Tenachin...</p>
+    
+    <div class="spinner" id="loader"></div>
+    
+    <a href="#" id="manual-btn" class="manual-btn">Open Tenachin App</a>
+</div>
+
+<script>
+    // Config
+    const PACKAGE_NAME = "com.finotetena.telehealth";
+    const REDIRECT_URL = `intent://payment-success#Intent;scheme=finotetena;package=${PACKAGE_NAME};end`;
+    const DELAY = 2500; // Give animation time to play
+
+    window.onload = function() {
+        setTimeout(() => {
+            // Attempt to switch to the app
+            window.location.replace(REDIRECT_URL);
+
+            // Show manual button as fallback if the user is still here
+            setTimeout(() => {
+                document.getElementById('status-text').innerText = "Redirecting timed out.";
+                document.getElementById('loader').style.display = "none";
+                const btn = document.getElementById('manual-btn');
+                btn.style.display = "inline-block";
+                btn.href = REDIRECT_URL;
+            }, 2000);
+        }, DELAY);
+    };
+</script>
+
+</body>
+</html>
